@@ -605,9 +605,9 @@
     "category": "Pastes",
     "description": "Code snippets on the AT Protocol.",
     "externallySourced": false,
-    "homepage": null,
-    "homepageDownSince": "2026-10-06",
-    "logo": null
+    "homepage": "https://pastesphere.link",
+    "homepageDownSince": null,
+    "logo": "https://sifa.id/api/company/favicon/pastesphere.link"
   },
   {
     "id": "pckt",
