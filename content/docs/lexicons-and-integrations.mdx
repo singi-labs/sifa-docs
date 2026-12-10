@@ -34,16 +34,19 @@ Sifa is the main writer today. Everything in your profile editor makes `id.sifa.
 
 If you build something that reads or writes `id.sifa.*` records, [open an issue](https://github.com/singi-labs/sifa-lexicons/issues). We will add it here.
 
-### Personal sites driven by a Sifa profile
+### Records that other apps write
 
-Beyond apps, some people render their own website from their `id.sifa.*` records, so a personal CV or career page stays in sync with their profile:
+Sifa shows every record that is valid against its lexicon. It does not matter which app wrote the record. A record from your app appears on the Sifa profile in a few seconds, through the same firehose that carries Sifa's own records. This is also true when the user's account is on a provider other than Bluesky.
 
-<SifaDrivenSites />
+Sifa does not show a record that is not valid against its lexicon. Before you write a record, validate it against the lexicon. Check these points:
 
-You have two ways to build one:
+- The record has all the fields that the lexicon needs.
+- Each text field is in its limits. A lexicon gives two limits for most text fields: `maxGraphemes` counts the characters that a person sees, and `maxLength` counts UTF-8 bytes. A text must be in both limits.
+- The record has a `createdAt` value in datetime format.
 
-- **If you write code**, use the [`@singi-labs/sifa-sdk`](https://github.com/singi-labs/sifa-sdk) or read your `id.sifa.*` records directly from your PDS. This gives you full control over the design, like the examples above.
-- **If you do not write code**, [`@singi-labs/sifa-page-renderer`](https://github.com/singi-labs/sifa-page-renderer) (MIT) turns a Sifa profile into a static site. See [Personal website](/docs/personal-website) for the hosted option.
+### Personal websites
+
+Some people build their own personal website on their `id.sifa.*` records, so their CV or career page stays in sync with their profile. For examples, and for the ready-made option that needs no code, see [Personal website](/docs/personal-website#build-your-own).
 
 ## What Sifa reads (and what it does not)
 
