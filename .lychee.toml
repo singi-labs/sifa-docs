@@ -68,6 +68,9 @@ exclude = [
   # /_next/image?url=..., but the route handler isn't materialized as
   # a file (images are pre-optimized at build).
   "/_next/image",
+  # Umami tracker. Caddy proxies /u/* to the self-hosted Umami on
+  # docs.sifa.id, so the file is never in the static export.
+  "/u/script\\.js$",
   # Absolute self-references to docs.sifa.id. Relative links in HTML
   # are already resolved against the local out/ directory via the
   # --root-dir flag in the workflow, so absolute self-references would
@@ -103,6 +106,10 @@ exclude = [
   # voxport.com (a registry app) sits behind a WAF that 403s crawlers with a
   # browser UA and GET alike; valid for humans. Verified via curl 2026-08-24.
   "^https?://(www\\.)?voxport\\.com",
+  # ror.org (Research Organization Registry, linked from company-pages)
+  # answers 429 to non-browser clients, from CI and from a local curl alike.
+  # Valid for humans. Verified 2026-10-16.
+  "^https?://(www\\.)?ror\\.org",
   # Sometimes-unreachable third-party hosts. Re-evaluate periodically.
   "^https?://offprint\\.pub",
   "^https?://hannah\\.makes\\.software",

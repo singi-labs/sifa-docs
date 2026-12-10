@@ -16,7 +16,8 @@ on:
 # Skip bot-created issues (Dependabot, GitHub Actions) like auto-add-to-project.yml
 if: github.actor != 'dependabot[bot]' && github.actor != 'github-actions[bot]'
 
-runs-on: self-hosted-sifa-docs
+# Public repo: GitHub-hosted runner (free here). Self-hosted runners are for private repos only.
+runs-on: ubuntu-latest
 
 permissions:
   contents: read
@@ -35,7 +36,7 @@ steps:
 # in the API-proxy sidecar; the agent never sees it). Never a Claude subscription token.
 engine:
   id: claude
-  model: anthropic/claude-haiku-4.5
+  model: anthropic/claude-haiku-5.5
   env:
     ANTHROPIC_BASE_URL: 'https://openrouter.ai/api'
 

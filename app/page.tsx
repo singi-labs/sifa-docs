@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { HomeSearch } from '../components/home-search'
 import { SiteFooter } from '../components/site-footer'
 
 const sections = [
@@ -44,7 +45,11 @@ const sections = [
 export default function HomePage() {
   return (
     <>
-      <main className="flex flex-1 flex-col items-center px-4 py-16">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="focus:outline-none flex flex-1 flex-col items-center px-4 py-16"
+      >
         <div className="flex flex-col items-center gap-4 text-center">
           <Image
             src="/sifa-logo-light.svg"
@@ -66,6 +71,7 @@ export default function HomePage() {
           <p className="max-w-lg text-fd-muted-foreground">
             Documentation for Sifa, the decentralized professional network on the AT Protocol.
           </p>
+          <HomeSearch />
         </div>
 
         <div className="mt-12 grid w-full max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
