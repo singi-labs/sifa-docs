@@ -34,15 +34,16 @@ One warning: a record that Sifa never renders is not a secret. Your apps write m
 
 ## Where data lives
 
-| Data                                       | Where it lives                                                   | Who can read it                                                   |
-| ------------------------------------------ | ---------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Your profile records (`id.sifa.profile.*`) | Your provider's PDS                                              | The public (records are publicly readable on AT Protocol)         |
-| Your posts, follows, etc. (`app.bsky.*`)   | Your provider's PDS                                              | The public                                                        |
-| Your endorsements (`id.sifa.endorsement`)  | Your provider's PDS                                              | The public                                                        |
-| Sifa's index of all the above              | Sifa's database (the AppView)                                    | Anyone making API requests; rendered on the public profile        |
-| Your OAuth session token                   | Sifa's database, hashed                                          | Only Sifa's server; expires periodically                          |
-| Email address (if you provided one)        | Sifa's database, encrypted at rest                               | Only Sifa's server; never displayed; used for transactional email |
-| Analytics on your visits                   | Sifa's database (aggregate only); GlitchTip for error monitoring | Sifa's team                                                       |
+| Data                                           | Where it lives                                                                                                                 | Who can read it                                                                            |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Your profile records (`id.sifa.profile.*`)     | Your provider's PDS                                                                                                            | The public (records are publicly readable on AT Protocol)                                  |
+| Your posts, follows, etc. (`app.bsky.*`)       | Your provider's PDS                                                                                                            | The public                                                                                 |
+| Your endorsements (`id.sifa.endorsement`)      | Your provider's PDS                                                                                                            | The public                                                                                 |
+| Sifa's index of all the above                  | Sifa's database (the AppView)                                                                                                  | Anyone making API requests; rendered on the public profile                                 |
+| Your OAuth session token                       | Sifa's database, hashed                                                                                                        | Only Sifa's server; expires periodically                                                   |
+| Email address (if you provided one)            | Sifa's database, encrypted at rest                                                                                             | Only Sifa's server; never displayed; used for transactional email                          |
+| Analytics on your visits                       | Sifa's database (aggregate only); GlitchTip for error monitoring                                                               | Sifa's team                                                                                |
+| Request logs (IP address, requested URL, time) | Sifa's server keeps them for up to 30 days. The bunny.net edge, in the EU, keeps raw logs in memory for 20 to 30 seconds only. | Sifa's team. The logs that bunny.net makes available to Sifa show anonymized IP addresses. |
 
 The AppView is a **cache, not the source of truth.** Delete a record from your provider. The firehose carries the deletion, and the AppView drops it from the index within seconds. Sifa keeps no copy after a deletion.
 
@@ -57,6 +58,10 @@ Sifa's own database holds things that are not [AT Protocol](https://atproto.com)
 - **Error monitoring**: when a request fails, Sifa sends a Sentry-compatible error report to its [GlitchTip](https://errors.sifa.id) instance. A report can hold the page URL and an error stack trace. Sifa strips personal data before it sends the report.
 
 The public profile shows none of this. None of it leaves the AppView database. There are no third-party trackers, no advertising pixels, and no Google Analytics.
+
+## Request logs
+
+Sifa keeps the IP address, the requested URL and the time of each request for up to 30 days. Traffic to sifa.id passes through the bunny.net content delivery network, on servers in the EU only. bunny.net is a sub-processor. See the Trust page.
 
 ## Deleting things
 
