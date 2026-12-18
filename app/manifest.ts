@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Sifa Docs',
     short_name: 'Sifa Docs',
     description:
-      'Documentation for Sifa, the decentralized professional network on the AT Protocol',
+      'Documentation for Sifa ID. A professional profile you own that works with your Atmosphere account. Take your profile with you anywhere.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0a0a0a',

@@ -59,7 +59,8 @@ export const metadata: Metadata = {
     default: 'Sifa Docs',
     template: '%s | Sifa Docs',
   },
-  description: 'Documentation for Sifa, the decentralized professional network on the AT Protocol',
+  description:
+    'Documentation for Sifa ID. A professional profile you own that works with your Atmosphere account. Take your profile with you anywhere.',
   alternates: {
     canonical: '/',
   },

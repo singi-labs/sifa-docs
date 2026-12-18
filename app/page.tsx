@@ -69,7 +69,8 @@ export default function HomePage() {
           />
           <h1 className="font-display text-4xl font-bold tracking-tight">Sifa Docs</h1>
           <p className="max-w-lg text-fd-muted-foreground">
-            Documentation for Sifa, the decentralized professional network on the AT Protocol.
+            Documentation for Sifa ID. A professional profile you own that works with your
+            Atmosphere account. Take your profile with you anywhere.
           </p>
           <HomeSearch />
         </div>
