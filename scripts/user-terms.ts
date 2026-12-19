@@ -55,20 +55,41 @@ const ALLOW = /\{\s*\/\*\s*terms-allow:\s*\S.*?\*\/\s*\}/
 const TECHNICAL_LINK = /\[([^\]]*)\]\(\/docs\/(?:developers|sdk)\/[^)]*\)/g
 
 function maskTechnicalLinkText(masked: string, raw: string): string {
-  const chars = [...masked]
+  // Slice by UTF-16 index, the unit `match.index` counts in, so characters
+  // outside the BMP (emoji) before a link do not shift the masked range.
+  let out = masked
   for (const match of raw.matchAll(TECHNICAL_LINK)) {
     const start = (match.index ?? 0) + 1
-    for (let i = start; i < start + (match[1]?.length ?? 0); i += 1) chars[i] = ' '
+    const end = start + (match[1]?.length ?? 0)
+    out = out.slice(0, start) + ' '.repeat(end - start) + out.slice(end)
   }
-  return chars.join('')
+  return out
+}
+
+const ALLOW_ONLY = /^\s*\{\s*\/\*\s*terms-allow:\s*\S.*?\*\/\s*\}\s*$/
+
+/** The comment covers its own line, and the next line only when it stands alone. */
+function isAllowed(raw: string[], index: number): boolean {
+  return ALLOW.test(raw[index] ?? '') || ALLOW_ONLY.test(raw[index - 1] ?? '')
+}
+
+/** Frontmatter `title:` values are blanked by maskNonProse; the title is the most visible text, so check it. */
+function unmaskTitle(masked: string[], raw: string[]): string[] {
+  if (raw[0] !== '---') return masked
+  const end = raw.indexOf('---', 1)
+  return masked.map((line, index) => {
+    if (index <= 0 || index >= end) return line
+    const title = /^title:\s*(.*)$/.exec(raw[index] ?? '')
+    return title ? (raw[index] ?? '') : line
+  })
 }
 
 export function checkUserTerms(source: string): TermViolation[] {
-  const masked = maskNonProse(source).split('\n')
   const raw = source.split('\n')
+  const masked = unmaskTitle(maskNonProse(source).split('\n'), raw)
   const out: TermViolation[] = []
   masked.forEach((line, index) => {
-    if (ALLOW.test(raw[index] ?? '') || ALLOW.test(raw[index - 1] ?? '')) return
+    if (isAllowed(raw, index)) return
     const prose = maskTechnicalLinkText(line, raw[index] ?? '')
     for (const { term, pattern } of USER_TERMS) {
       pattern.lastIndex = 0

@@ -57,3 +57,26 @@ test('ignores the text of links into the developer docs and the SDK reference', 
 test('still flags terms in the text of other links', () => {
   assert.equal(checkUserTerms('Read [your PDS settings](/docs/privacy-and-data).').length, 1)
 })
+
+test('a terms-allow comment covers the next line only when it stands on its own line', () => {
+  const inline =
+    'Quote the Handle label here. {/* terms-allow: Bluesky label */}\nYour PDS is next.'
+  assert.deepEqual(
+    checkUserTerms(inline).map((v) => [v.line, v.term]),
+    [[2, 'PDS']]
+  )
+})
+
+test('checks the page title in the frontmatter', () => {
+  const source = '---\ntitle: Find your DID\ndescription: Plain words.\n---\n\nBody.\n'
+  assert.deepEqual(
+    checkUserTerms(source).map((v) => [v.line, v.term]),
+    [[2, 'DID']]
+  )
+})
+
+test('masks developer link text correctly after emoji', () => {
+  const source =
+    '🎉🎉🎉 See [DIDs, usernames, and providers](/docs/developers/dids-usernames-providers) now.'
+  assert.deepEqual(checkUserTerms(source), [])
+})

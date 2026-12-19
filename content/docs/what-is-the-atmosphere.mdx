@@ -5,7 +5,7 @@ description: The open network Sifa runs on. One account works across Sifa, Blues
 
 Sifa ID is one app inside the **Atmosphere**: an open network of apps and services that all share the same account system. [Bluesky](https://bsky.app), [Tangled](https://tangled.org), [Leaflet](https://leaflet.pub), [Eurosky](https://eurosky.social), [Smoke Signal](https://smokesignal.events), Sifa, and however many more launch this year. They speak the same protocol ([AT Protocol](https://atproto.com), if you want the technical name) and read from the same pool of data.
 
-If you have a Bluesky account, you have a Sifa account. Sign in once, you are home everywhere. Sifa does not run its own login.
+If you have an Atmosphere account, you have a Sifa account. The account you use for Bluesky counts. Sign in once, you are home everywhere. Sifa does not run its own login.
 
 ## Walled garden vs shared foundation
 
@@ -17,7 +17,7 @@ The Atmosphere swaps that for a shared foundation. Your account, your posts, you
 
 When you build an audience on LinkedIn, that audience is LinkedIn's. You cannot take that network with you. LinkedIn can suspend the account, or end your access, and the audience stays behind.
 
-On the Atmosphere, your account holds your followers. They follow your **DID**, a permanent identifier. They do not follow your username, and they do not follow the app. Move from Sifa to a different professional-network app tomorrow and the same followers are there, ready to see your work. You cannot lose them unless you delete them yourself.
+On the Atmosphere, your account holds your followers. They follow your **account ID** (technically called a DID), a permanent identifier. They do not follow your username, and they do not follow the app. Move from Sifa to a different professional-network app tomorrow and the same followers are there, ready to see your work. You cannot lose them unless you delete them yourself.
 
 ## Post once, show everywhere
 
@@ -43,7 +43,7 @@ You pick the provider:
 - **[Blacksky](https://blacksky.community)** (community-run).
 - ...or [self-host](https://atproto.com/guides/self-hosting) on your own server.
 
-The provider is not tied to the app. You can have a Bluesky account hosted on Eurosky's provider. Or a Sifa profile hosted on your own server. You can also move between providers at any time and keep your followers, your posts, and every other record. The protocol supports migration by design. We have a [walkthrough](/docs/move-account) for the day you want it.
+The provider is not tied to the app. You can have a Bluesky profile on an account that Eurosky hosts. Or a Sifa profile hosted on your own server. You can also move between providers at any time and keep your followers, your posts, and every other record. The protocol supports migration by design. We have a [walkthrough](/docs/move-account) for the day you want it.
 
 ## Three concepts to learn
 
@@ -51,7 +51,7 @@ Open networks have a bit more surface area than walled gardens. Three terms come
 
 - A **username** (`alice.bsky.social`, or `alice.com` if you own a domain).
 - A **provider** (where your data lives, see above).
-- A **DID** (the permanent ID under your username, never changes).
+- An **account ID** (the permanent ID under your username, never changes).
 
 Apps like Sifa hide them most of the time, but knowing what each is unlocks the rest of the network.
 
