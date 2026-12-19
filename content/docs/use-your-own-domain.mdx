@@ -5,7 +5,7 @@ description: Replace `alice.bsky.social` with `alice.com`. Your own domain becom
 
 Your Atmosphere username defaults to ending in your provider's domain: `alice.bsky.social` on Bluesky, `alice.eurosky.social` on Eurosky. You can swap that for your own domain (`alice.com`, `me.example.org`) so your professional identity is not tied to a provider's name.
 
-The setup happens at the **[AT Protocol](https://atproto.com) level**, on your provider. Sifa ID does not run a whitelabel username service. Sifa gives you the profile, and that profile uses whichever username your provider holds.
+The setup happens at the **Atmosphere level**, on your provider. Sifa ID does not run a whitelabel username service. Sifa gives you the profile, and that profile uses whichever username your provider holds.
 
 When your provider accepts the username, your Sifa profile URL becomes `https://sifa.id/p/alice.com` on its own. Sifa needs no further configuration.
 
@@ -17,11 +17,12 @@ When your provider accepts the username, your Sifa profile URL becomes `https://
 
 Control DNS but not `.well-known/`? Use the DNS method. Control `.well-known/` (most hosting platforms) but not DNS? Use the file method. Either works.
 
-## Step 1: find your DID
+## Step 1: find your account ID
 
-Your DID is the permanent ID for your account. You need its value to point your domain at it.
+Your account ID is the permanent ID for your account. You need its value to point your domain at it.
 
-In the Bluesky app: **Settings → Account → Advanced → Decentralised Identity (DID)**. Copy the long string starting with `did:plc:`.
+{/* terms-allow: quoting the Bluesky settings label */}
+In the Bluesky app: **Settings -> Account -> Advanced -> Decentralised Identity (DID)**. Copy the long string starting with `did:plc:`.
 
 In Sifa: open your profile page and look in the [settings panel](https://sifa.id/settings/account).
 
@@ -59,7 +60,7 @@ If you cannot set DNS TXT records (some managed hosts block them), serve a plain
 https://<your-domain>/.well-known/atproto-did
 ```
 
-The file is a single line: your DID. Nothing else.
+The file is a single line: your account ID. Nothing else.
 
 ```
 did:plc:abc123def456...
@@ -78,7 +79,8 @@ curl -s https://alice.com/.well-known/atproto-did
 
 With DNS or well-known in place, tell your provider you want to change your username.
 
-**On Bluesky:** Settings → Account → Handle → I have my own domain. Enter `alice.com`. The Bluesky app runs the verification. It reads your DNS record or your well-known file, and then it updates the username.
+{/* terms-allow: quoting the Bluesky settings path, which says Handle */}
+**On Bluesky:** Settings -> Account -> Handle -> I have my own domain. Enter `alice.com`. The Bluesky app runs the verification. It reads your DNS record or your well-known file, and then it updates the username.
 
 **On Eurosky / [Tangled](https://tangled.org) / [Blacksky](https://blacksky.community):** roughly the same flow under Settings or Account.
 
@@ -94,7 +96,7 @@ Sign out of Sifa. Sign in again with your new username. Your profile page is now
   caption="A Sifa profile served at sifa.id/p/your-domain.com. Example: gui.do, a real custom-domain username."
 />
 
-Old links pointing at `https://sifa.id/p/alice.bsky.social` still resolve. The AppView indexes by DID, not by username, so any path that maps to your DID renders the same profile.
+Old links pointing at `https://sifa.id/p/alice.bsky.social` still resolve. Sifa indexes by account ID, not by username, so any path that maps to your account ID renders the same profile.
 
 ## Why do this
 
@@ -104,5 +106,5 @@ Old links pointing at `https://sifa.id/p/alice.bsky.social` still resolve. The A
 
 ## Want to go deeper
 
-- [DIDs, usernames, and providers](/docs/dids-usernames-providers): what each piece is for. The DID is the reason a username change breaks nothing.
-- [Move your account to another provider](/docs/move-account): usernames and provider migration together. You keep your custom domain when your data moves to a new home.
+- [Account IDs, usernames, and providers](/docs/what-is-the-atmosphere): what each piece is for. The account ID is the reason a username change breaks nothing.
+- [Move your account to another provider](/docs/move-account): usernames and moving your account together. You keep your custom domain when your data moves to a new home.

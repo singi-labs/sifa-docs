@@ -3,7 +3,7 @@ title: Import from LinkedIn
 description: How to bring your positions, education, skills, and other professional history from LinkedIn into Sifa using LinkedIn's data export.
 ---
 
-LinkedIn lets you download your whole profile as a ZIP. Sifa ID's importer reads that ZIP and turns it into AT Protocol records on your own PDS. The same data becomes portable, any app can read it, and it survives a future move away from Sifa or LinkedIn.
+LinkedIn lets you download your whole profile as a ZIP. Sifa ID's importer reads that ZIP and turns it into records on your own provider. The same data becomes portable, any app can read it, and it survives a future move away from Sifa or LinkedIn.
 
 The import runs entirely in your browser. Sifa's servers never see the LinkedIn ZIP.
 
@@ -52,14 +52,14 @@ That is on purpose. A portable professional profile only works if anyone can lin
 
 ## Step 4: import
 
-Click **Import**. Sifa writes one [AT Protocol](https://atproto.com) record per item to your PDS:
+Click **Import**. Sifa writes one record per item to your provider:
 
 - `id.sifa.profile.position` for each job
 - `id.sifa.profile.education` for each school
 - `id.sifa.profile.skill` for each skill
 - …and so on for the rest.
 
-The records live on your PDS, not on Sifa's servers. Sifa reads from your PDS to render your profile. Sign in to a different Atmosphere app tomorrow and the same records are visible there too.
+The records live on your provider, not on Sifa's servers. Sifa reads from your provider to render your profile. Sign in to a different Atmosphere app tomorrow and the same records are visible there too.
 
 You can edit, delete, or re-order anything from the Sifa profile editor afterwards. Imported positions and schools arrive as plain text. Reopen each one and [link it to the real organization](/docs/link-companies). The entry then points at a shared page.
 
@@ -75,17 +75,17 @@ You can edit, delete, or re-order anything from the Sifa profile editor afterwar
 You probably picked _Fast file (only your profile)_ instead of _Download larger data archive_. Sifa needs the larger archive because it contains the structured CSVs. Request it again and wait for the email.
 
 **"The ZIP is too big."**  
-A LinkedIn export grows large after years on the platform. The browser-side extractor in Sifa handles a few hundred MB. For a bigger file, open it on your own machine. Take the `Profile.csv`, `Positions.csv`, `Education.csv` and similar files from the root. Zip those files on their own, then upload the smaller ZIP.
+A LinkedIn export grows large after years on the platform. The browser-side extractor in Sifa processes up to a few hundred MB. For a bigger file, open it on your own machine. Take the `Profile.csv`, `Positions.csv`, `Education.csv` and similar files from the root. Zip those files on their own, then upload the smaller ZIP.
 
 **"Some of my positions have no dates."**  
 LinkedIn sometimes omits end dates for current roles. Sifa reads a missing end date as "still current", which is what you want for an active job. For a past role with no dates, fix the dates on LinkedIn and export again. You can also edit them on Sifa after the import.
 
-**"My LinkedIn name does not match my AT Protocol username."**  
-Fine. Sifa does not match identities by name. It writes everything to the PDS of your current session. You can be `myusername.bsky.social` on Sifa and any name on LinkedIn. They do not need to agree.
+**"My LinkedIn name does not match my Atmosphere username."**  
+Fine. Sifa does not match identities by name. It writes everything to the provider of your current session. You can be `myusername.bsky.social` on Sifa and any name on LinkedIn. They do not need to agree.
 
 ## What Sifa does not import
 
-- Connections and the followers list. Your Sifa graph stands apart, and it lives on your PDS as standard AT Protocol follow records.
+- Connections and the followers list. Your Sifa graph stands apart, and it lives on your provider as standard Atmosphere follow records.
 - Messages (DMs).
 - Recommendations that other people wrote. Use [endorsements](/docs/activity-feed) after your profile goes up.
 - Likes, comments, and other engagement signals. Sifa is a record of work, not an engagement feed.
@@ -93,6 +93,6 @@ Fine. Sifa does not match identities by name. It writes everything to the PDS of
 ## Privacy summary
 
 - Your browser **extracts the LinkedIn ZIP**. The Sifa servers never see the ZIP, its contents, or a field that you leave out.
-- When you click Import, Sifa writes your selected records to **your PDS** with the authenticated AT Protocol APIs. The Sifa AppView reads them back and renders your profile.
-- Delete Sifa later, and the imported records stay on your PDS until you delete them as well. Any other Atmosphere app can read them.
+- When you click Import, Sifa writes your selected records to **your provider** with the authenticated Atmosphere APIs. Sifa reads them back and renders your profile.
+- Delete Sifa later, and the imported records stay on your provider until you delete them as well. Any other Atmosphere app can read them.
 - Sifa leaves LinkedIn alone. Sifa never signs in to LinkedIn and never scrapes it. The import runs one way, from the ZIP that you supplied.

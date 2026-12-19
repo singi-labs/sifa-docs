@@ -32,6 +32,8 @@
     "check:links": "tsx scripts/check-app-links.ts",
     "check:links:test": "tsx --test scripts/app-links.test.ts",
     "check:redirects:test": "tsx --test scripts/redirects.test.ts",
+    "check:user-terms": "tsx scripts/check-user-terms.ts",
+    "check:user-terms:test": "tsx --test scripts/user-terms.test.ts",
     "check:showcase": "tsx scripts/check-showcase.ts",
     "check:showcase:test": "tsx --test scripts/showcase.test.ts",
     "check:link-health:test": "tsx --test scripts/link-health.test.ts",

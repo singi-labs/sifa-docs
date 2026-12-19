@@ -37,7 +37,7 @@ In Sifa, open your profile and go to **External accounts**. Add an account with:
 - **Label** (optional): a custom display name. Sifa uses the platform's default if you leave it blank.
 - **Feed URL** (optional): if Sifa cannot auto-discover the RSS or Atom feed, paste it here. Most of the time you can leave it blank.
 
-Save. Sifa writes an `id.sifa.profile.externalAccount` record to your provider. You own that record. It lives on your provider, and any app that reads `id.sifa.*` lexicons can read it.
+Save. Sifa writes an `id.sifa.profile.externalAccount` record to your provider. You own that record. It lives on your provider, and any app that reads the `id.sifa.*` data format can read it.
 
 ## How feed discovery works
 
@@ -116,4 +116,4 @@ Sifa leaves the records on the external service alone: your blog posts, your Git
 
 - [Activity feed](/docs/activity-feed): where external-feed items show up alongside your Atmosphere activity.
 - [Atom feeds](/docs/atom-feeds): Sifa publishes its own Atom feed of your activity, so other readers can subscribe the same way.
-- [Your data on a provider](/docs/your-data-on-a-provider): what an external-account record looks like on your provider.
+- [Your data on a provider](/docs/developers/your-data-on-a-provider): what an external-account record looks like on your provider.

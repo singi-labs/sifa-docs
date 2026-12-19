@@ -34,5 +34,7 @@ jobs:
       - run: pnpm check:link-health:test
       - run: pnpm check:links:test
       - run: pnpm check:redirects:test
+      - run: pnpm check:user-terms:test
+      - run: pnpm check:user-terms
       - run: pnpm check:links
       - run: pnpm examples:typecheck
