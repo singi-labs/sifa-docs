@@ -17,7 +17,7 @@ const popularPages = [
   { title: 'Import from LinkedIn', href: '/docs/import-linkedin' },
   { title: 'What is the Atmosphere?', href: '/docs/what-is-the-atmosphere' },
   { title: 'Activity feed', href: '/docs/activity-feed' },
-  { title: 'Standard.site cards', href: '/docs/standard-site-cards' },
+  { title: 'Standard.site cards', href: '/docs/developers/standard-site-cards' },
 ]
 
 export default function NotFound() {

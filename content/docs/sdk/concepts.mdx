@@ -29,7 +29,7 @@ The root subpath has no dependencies. You can pull it into a CLI, an analytics w
 The SDK is one of three layers in a typical Sifa-aware app:
 
 1. **The SDK** (this thing): types and pure logic, plus optional fetchers and writers.
-2. **The Sifa AppView** at `sifa.id`: indexes the AT Protocol firehose into a database and exposes HTTP endpoints. See [Apps, AppViews, and the firehose](/docs/apps-appviews-firehose) for what an AppView is in this protocol.
+2. **The Sifa AppView** at `sifa.id`: indexes the AT Protocol firehose into a database and exposes HTTP endpoints. See [Apps, AppViews, and the firehose](/docs/developers/apps-appviews-firehose) for what an AppView is in this protocol.
 3. **Your app**: the UI, the OAuth client, the storage strategy, the moderation decisions.
 
 The SDK calls the AppView through its `/query` layer. For a read, it never calls a user PDS directly, because the AppView index answers faster and stays consistent. For a write, it does call the user PDS directly through the `/atproto` layer. A write has to land on the home server of the user, not on the Sifa index.
