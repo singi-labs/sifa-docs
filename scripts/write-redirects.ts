@@ -1,6 +1,7 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import {
+  aliasFiles,
   redirectFilePath,
   renderRedirectPage,
   validateRedirects,
@@ -23,7 +24,18 @@ for (const [from, to] of Object.entries(map)) {
     console.error(`refusing to overwrite ${file}: ${from} still exists as a page`)
     process.exit(1)
   }
+  // A redirect to a page that does not build would send readers to a 404.
+  if (!existsSync(redirectFilePath(OUT_DIR, to))) {
+    console.error(`redirect target ${to} for ${from} does not exist in ${OUT_DIR}`)
+    process.exit(1)
+  }
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, renderRedirectPage(to))
+  for (const [source, alias] of aliasFiles(from, to)) {
+    const sourceFile = `${OUT_DIR}/${source}`
+    if (!existsSync(sourceFile)) continue
+    mkdirSync(dirname(`${OUT_DIR}/${alias}`), { recursive: true })
+    copyFileSync(sourceFile, `${OUT_DIR}/${alias}`)
+  }
 }
 console.log(`wrote ${Object.keys(map).length} redirect pages`)

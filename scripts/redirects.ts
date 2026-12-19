@@ -3,9 +3,14 @@
  *
  * docs.sifa.id is a static export (`output: 'export'`), so Next.js redirects do
  * not run. After `next build`, this writes a small HTML page at each old path
- * in `out/` that sends the reader to the new URL: a meta refresh, a canonical
- * link so search engines move their index, `noindex`, and a plain link for
- * anyone whose browser ignores the refresh. The map lives in redirects.json.
+ * in `out/` that sends the reader to the new URL: a script that keeps the
+ * `#section` of deep links, a meta refresh as the fallback, a canonical link so
+ * search engines move their index to the new URL, and a plain link for anyone
+ * whose browser ignores both. The map lives in redirects.json.
+ *
+ * The page's machine endpoints (raw Markdown for llms.txt consumers, the OG
+ * card) are static files, not HTML, so they are copied to the old paths
+ * instead (see `aliasFiles`).
  */
 
 const SITE = 'https://docs.sifa.id'
@@ -36,13 +41,15 @@ export function validateRedirects(map: RedirectMap): string[] {
 export function renderRedirectPage(to: string): string {
   const url = escapeHtml(`${SITE}${to}`)
   const path = escapeHtml(to)
+  // No noindex: it would contradict the canonical and stop the old URL from
+  // passing its ranking on. The script runs before the refresh and keeps the hash.
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Moved</title>
-<meta name="robots" content="noindex">
 <link rel="canonical" href="${url}">
+<script>location.replace(${JSON.stringify(to)} + location.hash)</script>
 <meta http-equiv="refresh" content="0; url=${path}">
 </head>
 <body>
@@ -50,6 +57,21 @@ export function renderRedirectPage(to: string): string {
 </body>
 </html>
 `
+}
+
+/** /docs/developers/foo/ -> developers/foo (the slug the raw and OG files use). */
+function slugOf(path: string): string {
+  return path.replace(/^\/docs\//, '').replace(/\/$/, '')
+}
+
+/** Static files to copy from the new page to the old path: [copy from, copy to], relative to out/. */
+export function aliasFiles(from: string, to: string): Array<[string, string]> {
+  const oldSlug = slugOf(from)
+  const newSlug = slugOf(to)
+  return [
+    [`raw/${newSlug}.md`, `raw/${oldSlug}.md`],
+    [`og/docs/${newSlug}.png`, `og/docs/${oldSlug}.png`],
+  ]
 }
 
 /** Output file for a source path: /docs/foo/ -> <outDir>/docs/foo/index.html. */
