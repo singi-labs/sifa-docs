@@ -30,26 +30,26 @@ Some things you do on Sifa are not surfaced on your public profile:
 - **Drafts** in the profile editor before you save.
 - **Blocks and mutes.** They live on your account. Sifa uses them to filter what you see, and it shows none of them on your profile.
 
-One warning: a record that Sifa never renders is not a secret. Your apps write many of these records, such as likes, follows and blocks, to your provider as standard AT Protocol records. Any other Atmosphere app **can see them**. The privacy comes from the protocol, not from Sifa.
+One warning: a record that Sifa never renders is not a secret. Your apps write many of these records, such as likes, follows and blocks, to your provider as standard records on the Atmosphere. Any other Atmosphere app **can see them**. The privacy comes from the network, not from Sifa.
 
 ## Where data lives
 
 | Data                                           | Where it lives                                                                                                                 | Who can read it                                                                            |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Your profile records (`id.sifa.profile.*`)     | Your provider's PDS                                                                                                            | The public (records are publicly readable on AT Protocol)                                  |
-| Your posts, follows, etc. (`app.bsky.*`)       | Your provider's PDS                                                                                                            | The public                                                                                 |
-| Your endorsements (`id.sifa.endorsement`)      | Your provider's PDS                                                                                                            | The public                                                                                 |
-| Sifa's index of all the above                  | Sifa's database (the AppView)                                                                                                  | Anyone making API requests; rendered on the public profile                                 |
+| Your profile records (`id.sifa.profile.*`)     | Your provider                                                                                                                  | The public (records are publicly readable on the Atmosphere)                               |
+| Your posts, follows, etc. (`app.bsky.*`)       | Your provider                                                                                                                  | The public                                                                                 |
+| Your endorsements (`id.sifa.endorsement`)      | Your provider                                                                                                                  | The public                                                                                 |
+| Sifa's index of all the above                  | Sifa's database                                                                                                                | Anyone making API requests; rendered on the public profile                                 |
 | Your OAuth session token                       | Sifa's database, hashed                                                                                                        | Only Sifa's server; expires periodically                                                   |
 | Email address (if you provided one)            | Sifa's database, encrypted at rest                                                                                             | Only Sifa's server; never displayed; used for transactional email                          |
 | Analytics on your visits                       | Sifa's database (aggregate only); GlitchTip for error monitoring                                                               | Sifa's team                                                                                |
 | Request logs (IP address, requested URL, time) | Sifa's server keeps them for up to 30 days. The bunny.net edge, in the EU, keeps raw logs in memory for 20 to 30 seconds only. | Sifa's team. The logs that bunny.net makes available to Sifa show anonymized IP addresses. |
 
-The AppView is a **cache, not the source of truth.** Delete a record from your provider. The firehose carries the deletion, and the AppView drops it from the index within seconds. Sifa keeps no copy after a deletion.
+Sifa's database is a **cache, not the source of truth.** Delete a record from your provider. Sifa sees the deletion and removes its copy within seconds. Sifa keeps no copy after a deletion.
 
 ## What Sifa stores beyond your records
 
-Sifa's own database holds things that are not [AT Protocol](https://atproto.com) records:
+Sifa's own database holds things that are not records on the Atmosphere:
 
 - **Session tokens** (hashed) so you stay logged in.
 - **OAuth grant metadata** so Sifa knows what you authorised.
@@ -57,7 +57,7 @@ Sifa's own database holds things that are not [AT Protocol](https://atproto.com)
 - **Analytics**: page-view counts, search-query frequencies. Aggregated only. No per-user logs of "Alice viewed Bob's profile."
 - **Error monitoring**: when a request fails, Sifa sends a Sentry-compatible error report to its [GlitchTip](https://errors.sifa.id) instance. A report can hold the page URL and an error stack trace. Sifa strips personal data before it sends the report.
 
-The public profile shows none of this. None of it leaves the AppView database. There are no third-party trackers, no advertising pixels, and no Google Analytics.
+The public profile shows none of this. None of it leaves Sifa's database. There are no third-party trackers, no advertising pixels, and no Google Analytics.
 
 ## Request logs
 
@@ -67,16 +67,16 @@ Sifa keeps the IP address, the requested URL and the time of each request for up
 
 Three levels of "delete":
 
-**Delete one record.** Open the item in your profile editor. Remove it. Your provider then deletes the `id.sifa.profile.*` record. The AppView sees the deletion on the firehose and drops it from your profile within seconds.
+**Delete one record.** Open the item in your profile editor. Remove it. Your provider then deletes the `id.sifa.profile.*` record. Sifa sees the deletion and removes it from your profile within seconds.
 
 **Delete or reset your Sifa data.** Open [Account settings](https://sifa.id/settings/account). Scroll to **Danger zone**. It has two actions:
 
 - **Reset my profile** clears your Sifa profile data and opens the import page, so you can start again.
 - **Delete my account** clears your profile data and your Sifa settings. Then it signs you out.
 
-Each action asks if you want to delete the `id.sifa.*` records on your data server or keep them. If you choose delete, Sifa walks every `id.sifa.*` collection on your account and removes each record. If you choose keep, the records stay on your provider. The Danger zone also has an option to stop your profile from showing again as an unclaimed profile. Your Atmosphere account stays as it is, on [Bluesky](https://bsky.app), [Eurosky](https://eurosky.social) or anywhere else. Only the records in the Sifa namespace go.
+Each action asks if you want to delete the `id.sifa.*` records on your provider or keep them. If you choose delete, Sifa walks every `id.sifa.*` collection on your account and removes each record. If you choose keep, the records stay on your provider. The Danger zone also has an option to stop your profile from showing again as an unclaimed profile. Your Atmosphere account stays as it is, on [Bluesky](https://bsky.app), [Eurosky](https://eurosky.social) or anywhere else. Only the records in the Sifa namespace go.
 
-**Delete your Atmosphere account.** This is a provider-level action. You do it on your provider's settings page, not on Sifa. Your provider deactivates your DID and releases every record, across every app. The Sifa AppView sees the deactivation and stops rendering your profile.
+**Delete your Atmosphere account.** This is a provider-level action. You do it on your provider's settings page, not on Sifa. Your provider deactivates your account ID and releases every record, across every app. Sifa sees the deactivation and stops rendering your profile.
 
 The first two are reversible: re-add the data and it is back. The third is irreversible after a grace period that varies by provider.
 
@@ -85,7 +85,7 @@ The first two are reversible: re-add the data and it is back. The third is irrev
 If you delete your Sifa-specific records but keep your Atmosphere account:
 
 - Your Sifa profile (`https://sifa.id/p/<username>`) returns 404 after the `id.sifa.profile.self` record disappears.
-- Your AT Protocol identity survives: the DID, the username, and every other record.
+- Your Atmosphere identity survives: the account ID, the username, and every other record.
 - Every endorsement that other people gave you lives on _their_ provider. Those records stay on those accounts after you leave Sifa.
 
 ## What survives if Sifa shuts down
@@ -94,8 +94,9 @@ If Sifa as a company / project goes away:
 
 - Your `id.sifa.*` records stay on your provider, fully readable, indefinitely.
 - The `sifa.id` website goes dark, so the profile URLs stop loading.
-- The AT Protocol lexicons that we published (`id.sifa.*`) stay valid open schemas. Any other app can adopt them and render the same records. A successor profile site can read your Sifa data, and you do nothing.
-- The lexicon repo ([singi-labs/sifa-lexicons](https://github.com/singi-labs/sifa-lexicons)) carries the MIT licence, and it lives as long as GitHub does.
+- The data formats that we published (`id.sifa.*`) stay valid open schemas. Any other app can adopt them and render the same records. A successor profile site can read your Sifa data, and you do nothing.
+  {/* terms-allow: repository name */}
+- The data format repo ([singi-labs/sifa-lexicons](https://github.com/singi-labs/sifa-lexicons)) carries the MIT licence, and it lives as long as GitHub does.
 
 That is the "your data is not held hostage" promise, made concrete.
 
@@ -103,7 +104,7 @@ A short outage is smaller than a shutdown. If Sifa ID has an outage in one of it
 
 ## Requesting your data
 
-You need no request. The data already sits on your provider, and you reach it directly. [Your data on a provider](/docs/your-data-on-a-provider) shows how to inspect it or export it with [pdsls.dev](https://pdsls.dev) or the AT Protocol API.
+You need no request. The data already sits on your provider, and you reach it directly. [Your data on a provider](/docs/developers/your-data-on-a-provider) shows how to inspect it or export it with [pdsls.dev](https://pdsls.dev) or a developer tool.
 
 Do you need a copy of Sifa-side metadata, such as session logs or analytics, for compliance? [Send feedback](https://sifa.id/feedback) or email the team. EU users have GDPR rights of access and erasure. We honour both.
 
@@ -111,7 +112,7 @@ To report a security problem, email [security@sifa.id](mailto:security@sifa.id).
 
 ## Want to go deeper
 
-- [Your data on a provider](/docs/your-data-on-a-provider): the concrete shape of records and how to inspect them.
+- [Your data on a provider](/docs/developers/your-data-on-a-provider): the concrete shape of records and how to inspect them.
 - [Move your account to another provider](/docs/move-account): taking your data elsewhere.
 - [Lexicons and integrations](/docs/developers/lexicons-and-integrations): the open schemas that make data portable.
 - [Trust and data at a glance](https://sifa.id/trust): sub-processors, security, and retention on one scannable page.

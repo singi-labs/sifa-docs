@@ -1,0 +1,62 @@
+---
+title: Move your account from the command line
+description: Move your Atmosphere account to another provider with goat. Export a backup, migrate, verify the move, and repair a failed username resolution.
+---
+
+Most people move their account with a browser tool, and the [user guide](/docs/move-account) covers that flow. This page shows the terminal route and the technical detail behind each step.
+
+## What "moving" actually means
+
+Three things happen during a provider migration:
+
+1. **The old provider exports your records** as a CAR file. That file is a content-addressed archive of every record on your account.
+2. **The new provider imports those records** and becomes the new home for everything.
+3. **The migration updates your DID document**, so identity-resolution requests reach the new provider and not the old one.
+
+Your **DID does not change**. A provider-issued subdomain needs a new home, because `alice.bsky.social` stops working after you leave Bluesky. [Your own domain as your username](/docs/use-your-own-domain) survives the move without a change.
+
+## Before you start
+
+Back up first. From a terminal, run `goat repo export <your-username>`. This command exports the account on the old provider as a CAR file. It calls `com.atproto.sync.getRepo`.
+
+## `goat` CLI
+
+If you would rather drive the migration from a terminal, use [`goat`](https://github.com/bluesky-social/goat), the official [AT Protocol](https://atproto.com) command-line tool maintained by Bluesky.
+
+```bash
+goat account migrate \
+  --pds-host https://eurosky.social \
+  --new-handle alice.eurosky.social \
+  --new-password '<set-on-new-provider>'
+```
+
+It prompts you for your old-account password and asks you to confirm. `goat` then:
+
+1. Creates the account on the new provider.
+2. Exports every record from the old provider.
+3. Imports the records into the new provider.
+4. Requests a signed PLC operation to update your DID document.
+5. Activates the new account and deactivates the old one.
+
+The whole flow usually takes 1 to 5 minutes depending on how many records you have.
+
+## After the migration: checklist
+
+After goat finishes, run through these to verify the move worked end-to-end:
+
+- **Resolve your username.** Run this command. It should return your DID.
+
+  ```bash
+  curl -s "https://api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=alice.eurosky.social"
+  ```
+
+- **Inspect your new PDS.** Run this command. It should return your Sifa positions.
+
+  ```bash
+  curl -s "https://eurosky.social/xrpc/com.atproto.repo.listRecords?repo=<your-did>&collection=id.sifa.profile.position"
+  ```
+
+## What can go wrong
+
+**"My username resolution fails."**  
+DNS caches sometimes hold on to the old record. Wait 10 to 15 minutes and retry. If it still fails, the PLC update may be missing. Look up your DID on the [PLC directory](https://web.plc.directory) and confirm that the operation went through.

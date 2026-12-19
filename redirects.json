@@ -4,5 +4,7 @@
   "/docs/contributing/": "/docs/developers/contributing/",
   "/docs/apps-appviews-firehose/": "/docs/developers/apps-appviews-firehose/",
   "/docs/lexicons-and-integrations/": "/docs/developers/lexicons-and-integrations/",
-  "/docs/standard-site-cards/": "/docs/developers/standard-site-cards/"
+  "/docs/standard-site-cards/": "/docs/developers/standard-site-cards/",
+  "/docs/dids-usernames-providers/": "/docs/developers/dids-usernames-providers/",
+  "/docs/your-data-on-a-provider/": "/docs/developers/your-data-on-a-provider/"
 }
