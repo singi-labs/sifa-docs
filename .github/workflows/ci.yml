@@ -33,5 +33,6 @@ jobs:
       - run: pnpm check:ste
       - run: pnpm check:link-health:test
       - run: pnpm check:links:test
+      - run: pnpm check:redirects:test
       - run: pnpm check:links
       - run: pnpm examples:typecheck

@@ -31,6 +31,11 @@ export const baseOptions: BaseLayoutProps = {
       active: 'nested-url',
     },
     {
+      text: 'Developers',
+      url: '/docs/developers',
+      active: 'nested-url',
+    },
+    {
       text: 'SDK',
       url: '/docs/sdk',
       active: 'nested-url',

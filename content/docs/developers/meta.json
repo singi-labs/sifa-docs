@@ -1,0 +1,16 @@
+{
+  "title": "Developers",
+  "root": true,
+  "pages": [
+    "index",
+    "---Build on Sifa---",
+    "integrate-profiles",
+    "read-verified-employment",
+    "standard-site-cards",
+    "---How the network works---",
+    "apps-appviews-firehose",
+    "lexicons-and-integrations",
+    "---Contribute---",
+    "contributing"
+  ]
+}

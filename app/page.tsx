@@ -38,7 +38,7 @@ const sections = [
     title: 'Standard.site cards',
     description:
       'Configure your own website so Sifa, Bluesky, and other AT Protocol apps render rich cards when you share a link.',
-    href: '/docs/standard-site-cards',
+    href: '/docs/developers/standard-site-cards',
   },
 ]
 

@@ -79,7 +79,7 @@ curl "https://<their-pds>/xrpc/com.atproto.repo.getRecord?repo=<did>&collection=
 curl "https://<their-pds>/xrpc/com.atproto.repo.listRecords?repo=<did>&collection=id.sifa.profile.position"
 ```
 
-This is the same mechanism generic record browsers like [pdsls.dev](https://pdsls.dev) use. The trade-off: you get the raw records exactly as written, so you handle organization-page resolution, formatting, and the skill-to-position links yourself. Options 1 and 2 do that work for you. Reach for this one when you specifically want zero dependency on Sifa's AppView. See [Apps, AppViews, and the firehose](/docs/apps-appviews-firehose) for how PDS reads fit the wider picture.
+This is the same mechanism generic record browsers like [pdsls.dev](https://pdsls.dev) use. The trade-off: you get the raw records exactly as written, so you handle organization-page resolution, formatting, and the skill-to-position links yourself. Options 1 and 2 do that work for you. Reach for this one when you specifically want zero dependency on Sifa's AppView. See [Apps, AppViews, and the firehose](/docs/developers/apps-appviews-firehose) for how PDS reads fit the wider picture.
 
 ### Validating the records you read
 
@@ -109,4 +109,4 @@ If a schema and its lexicon disagree, that is a bug in the SDK. [Open an issue](
 
 ## Tell us what you built
 
-If your app reads `id.sifa.*` records, [open an issue](https://github.com/singi-labs/sifa-lexicons/issues) and we will list it on [Lexicons and integrations](/docs/lexicons-and-integrations). Seeing the same profile show up across apps, owned by the person and not by any one platform, is the entire point.
+If your app reads `id.sifa.*` records, [open an issue](https://github.com/singi-labs/sifa-lexicons/issues) and we will list it on [Lexicons and integrations](/docs/developers/lexicons-and-integrations). Seeing the same profile show up across apps, owned by the person and not by any one platform, is the entire point.
