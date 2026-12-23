@@ -98,6 +98,33 @@ You can read them in a friendlier form on [Lexicon Garden](https://lexicon.garde
 
 Your provider does not check records against lexicons it does not know. It accepts a broken record, and Sifa then skips that record silently. So validate each record against the lexicon before you write it.
 
+## Fields each collection needs
+
+The table lists the fields each profile collection needs. The fields come from the `required` list in each lexicon. If a record misses a field it needs, Sifa skips that record.
+
+| Collection                             | Fields                            |
+| -------------------------------------- | --------------------------------- |
+| `id.sifa.profile.self`                 | `createdAt`                       |
+| `id.sifa.profile.position`             | `title`, `startedAt`, `createdAt` |
+| `id.sifa.profile.education`            | `institution`, `createdAt`        |
+| `id.sifa.profile.skill`                | `name`, `createdAt`               |
+| `id.sifa.profile.certification`        | `name`, `createdAt`               |
+| `id.sifa.profile.project`              | `name`, `createdAt`               |
+| `id.sifa.profile.volunteering`         | `organization`, `createdAt`       |
+| `id.sifa.profile.involvement`          | `kind`, `createdAt`               |
+| `id.sifa.profile.investment`           | `company`, `createdAt`            |
+| `id.sifa.profile.publication`          | `title`, `createdAt`              |
+| `id.sifa.profile.course`               | `name`, `createdAt`               |
+| `id.sifa.profile.honor`                | `title`, `createdAt`              |
+| `id.sifa.profile.language`             | `name`, `createdAt`               |
+| `id.sifa.profile.externalAccount`      | `platform`, `url`, `createdAt`    |
+| `id.sifa.profile.location`             | `address`, `type`, `createdAt`    |
+| `id.sifa.profile.presentation`         | `title`, `createdAt`              |
+| `id.sifa.profile.presentationDelivery` | `createdAt`                       |
+
+- `id.sifa.profile.location`: the `address` field must contain `country` (ISO alpha-2, see the Location rule below).
+- `id.sifa.profile.presentationDelivery`: the lexicon needs only `createdAt`. Sifa also expects at least one of `presentationRef`, `title`, or `eventName`.
+
 ## Rules for writes
 
 - **createdAt.** Every record needs a `createdAt` field in datetime format. On update, keep the original value.
