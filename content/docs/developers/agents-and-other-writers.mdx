@@ -54,6 +54,8 @@ This is the record the agent writes:
 
 Apps, scripts, and local agent tools can also use atproto [OAuth](https://atproto.com/specs/oauth) with granular `repo:` scopes.
 
+This route needs a tool that does the atproto OAuth sign-in itself. As of December 2026, few agent tools do this. Most atproto MCP servers write only Bluesky records, or they ask for an app password. Before you use one, make sure it signs in with OAuth and can write any collection.
+
 Request only the collections you need. Use one scope per collection. Wildcards are not valid: `repo:id.sifa.profile.*` does not work.
 
 This is the full list of profile collection scopes:
