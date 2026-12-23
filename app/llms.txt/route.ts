@@ -57,6 +57,11 @@ export function GET() {
   for (const child of tree.children) {
     walk(child, 1)
   }
+  // Folders the root meta.json does not list (the Developers and SDK tabs)
+  // end up in the fallback tree, not in tree.children.
+  for (const child of tree.fallback?.children ?? []) {
+    walk(child, 1)
+  }
   lines.push('')
 
   return new Response(lines.join('\n'), {
