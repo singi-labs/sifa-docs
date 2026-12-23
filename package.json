@@ -37,6 +37,7 @@
     "check:showcase": "tsx scripts/check-showcase.ts",
     "check:showcase:test": "tsx --test scripts/showcase.test.ts",
     "check:link-health:test": "tsx --test scripts/link-health.test.ts",
+    "check:required-fields:test": "tsx --test scripts/required-fields.test.ts",
     "capture:showcase": "tsx scripts/capture-showcase.ts",
     "fetch:apps": "tsx scripts/fetch-app-registry.mjs"
   },
