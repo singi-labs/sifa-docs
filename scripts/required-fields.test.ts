@@ -2,7 +2,7 @@
  * Keeps the "Fields each collection needs" table on the agents page in sync
  * with the profile record schemas in @singi-labs/sifa-sdk.
  *
- * The table stays plain Markdown on purpose: /llms-full.txt serves raw MDX,
+ * The table stays plain Markdown on purpose: /raw/**.md serves the raw MDX,
  * and agents are the main readers of this page, so a rendered component
  * would reach them as an empty tag. This test is the drift guard instead.
  */
