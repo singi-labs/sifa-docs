@@ -1,0 +1,136 @@
+---
+title: Agents and other apps that write to Sifa
+description: How AI agents and other apps can add and edit Sifa profile records with scoped access, and the rules a write must follow.
+---
+
+Any app that writes records to your account can edit your Sifa ID profile. That includes an AI agent, a script, or another Atmosphere app. Sifa shows every `id.sifa.profile.*` record that is valid against its lexicon, whichever app wrote it.
+
+You do not need to sign in to Sifa first. When the first record appears in your repository, Sifa creates your profile page.
+
+This page covers the recommended route, the other route, the rules a write must follow, and what agents should not write.
+
+## Recommended route: MCP endpoint on your provider
+
+The model comes from Nick Gerakines and his post [Don't Build Another atproto MCP](https://ngerakines.leaflet.pub/3n57hezrglk2z). The agent connects to the `/mcp` endpoint on your provider, not to a Sifa server. {/* ste-allow: S7 quoting the title of the post */}
+
+On the first sign-in, the agent gets a separate OAuth sign-in for MCP. The base scope is `mcp`. With that scope, the agent can identify your account and read your repository. Nothing more.
+
+Each time the agent needs a new kind of write, your provider asks you to approve that exact scope. For example `repo:id.sifa.profile.position?action=create`. Approvals expire.
+
+We back this model for four reasons:
+
+- You approve and revoke agent access in one place.
+- It works for every app and every lexicon.
+- The agent never gets a password.
+- No app needs its own MCP server.
+
+For that reason, Sifa ships no MCP server of its own. That is on purpose.
+
+Few providers offer this endpoint as of December 2026. Ask your provider.
+
+An example flow:
+
+1. You ask the agent: "Add my new job: Head of Product at Example Corp, since November 2026."
+2. The agent reads the position lexicon.
+3. The agent calls create record on your provider.
+4. Your provider asks you to approve create on `id.sifa.profile.position`.
+5. The position shows on your profile, usually within seconds.
+
+This is the record the agent writes:
+
+```json
+{
+  "$type": "id.sifa.profile.position",
+  "title": "Head of Product",
+  "agentRef": {
+    "name": "Example Corp"
+  },
+  "startedAt": "2026-11",
+  "createdAt": "2026-12-23T10:00:00.000Z"
+}
+```
+
+## Other route: any OAuth client with granular scopes
+
+Apps, scripts, and local agent tools can also use atproto [OAuth](https://atproto.com/specs/oauth) with granular `repo:` scopes.
+
+Request only the collections you need. Use one scope per collection. Wildcards are not valid: `repo:id.sifa.profile.*` does not work.
+
+This is the full list of profile collection scopes:
+
+```text
+repo:id.sifa.profile.self
+repo:id.sifa.profile.position
+repo:id.sifa.profile.education
+repo:id.sifa.profile.skill
+repo:id.sifa.profile.certification
+repo:id.sifa.profile.project
+repo:id.sifa.profile.volunteering
+repo:id.sifa.profile.involvement
+repo:id.sifa.profile.investment
+repo:id.sifa.profile.publication
+repo:id.sifa.profile.course
+repo:id.sifa.profile.honor
+repo:id.sifa.profile.language
+repo:id.sifa.profile.externalAccount
+repo:id.sifa.profile.location
+repo:id.sifa.profile.presentation
+repo:id.sifa.profile.presentationDelivery
+```
+
+A permission set `id.sifa.authProfile` exists, but its lexicon version is incomplete. It misses location, involvement, investment, presentation, and presentationDelivery. It also includes follows. We will fix it. Until then, list the scopes one by one. The [permission spec](https://atproto.com/specs/permission) explains the format.
+
+## Do not give an agent an app password
+
+An app password gives access to almost your whole account. That includes your posts, your follows, and deletes in every app.
+
+You cannot limit an app password to Sifa records.
+
+Use OAuth instead. This also applies to bots and scripts.
+
+## Find the schemas
+
+The lexicons are public and published for resolution. The DNS name `_lexicon.sifa.id` points to the schema records on the account `did:plc:2f2ahswozqy4v5lvu676375y`.
+
+You can read them in a friendlier form on [Lexicon Garden](https://lexicon.garden). The source is in [sifa-lexicons on GitHub](https://github.com/singi-labs/sifa-lexicons). For more context, see [Lexicons and integrations](/docs/developers/lexicons-and-integrations).
+
+Your provider does not check records against lexicons it does not know. It accepts a broken record, and Sifa then skips that record silently. So validate each record against the lexicon before you write it.
+
+## Rules for writes
+
+- **createdAt.** Every record needs a `createdAt` field in datetime format. On update, keep the original value.
+- **Record key.** Use a TID for all collections. One exception: the key of `id.sifa.profile.self` is `self`.
+- **Dates.** Fields like `startedAt` and `endedAt` are plain strings: `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`. Omit `endedAt` for a current role.
+- **Update is read, merge, write.** A `putRecord` call replaces the whole record. The provider drops any fields the agent did not send. This includes skills, labels, `isPrimary`, and the avatar on `self`. So get the record, change only the fields you need, and put the full record back. {/* ste-allow: S4 read is a noun here, not a passive verb */}
+- **One primary per section.** The `isPrimary` flag exists on position, education, project, publication, presentation, involvement, location, and externalAccount. When you set a new primary, also set `isPrimary` to false on the old one. If several records claim it, Sifa picks the one with the most recent `createdAt`.
+- **Location.** Set the country as an ISO 3166-1 alpha-2 code, for example `NL`. If the country does not resolve, Sifa skips the record. Keep at most 5 locations, the same limit as the Sifa app.
+- **Organizations.** On a position, use `agentRef` with a `name`, an optional `did`, and an optional `entityRef`. The `entityRef` is a Wikidata, ROR, or LEI URI. It links the job to the organization page on Sifa.
+- **Skills.** The `skills` field on position, education, project, and involvement is a list of `{ uri }` references to skill records in your own repository. Sifa ignores references to other accounts. Before you delete a skill, remove its URI from those records.
+
+## What agents should not write
+
+Endorsements, confirmations, vouches, and employment attestations are trust signals. A person stands behind each claim.
+
+An agent that writes them in bulk breaks that meaning.
+
+The scopes on this page do not cover them, and we do not document agent writes for them. Agents write profile sections only.
+
+## Known limits
+
+External accounts (`id.sifa.profile.externalAccount`) written outside Sifa get no verified mark, because Sifa does not check the link back. For a Fediverse account, that also means its posts do not show in the activity feed, since that needs a verified link. For an ORCID account, publications arrive with the daily ORCID sync, not at once. We work on it.
+
+Until then, open the account in the Sifa profile editor, section External accounts, and save it again. Sifa then checks the link. See [External accounts](/docs/external-accounts).
+
+## Check the result
+
+List the records with this command:
+
+```bash
+curl -s "https://<your-provider>/xrpc/com.atproto.repo.listRecords?repo=<your-did>&collection=id.sifa.profile.position" | jq .
+```
+
+Then open your profile at `https://sifa.id/p/<your-username>`.
+
+You can also browse the raw JSON on [pdsls.dev](https://pdsls.dev).
+
+Related: [Your data on a provider](/docs/developers/your-data-on-a-provider)
