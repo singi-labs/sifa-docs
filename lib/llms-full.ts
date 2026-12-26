@@ -1,30 +1,37 @@
-import { readFile, readdir } from 'node:fs/promises'
-import { join, relative, sep } from 'node:path'
-
-const SITE = 'https://docs.sifa.id'
-
 /**
- * Canonical URL for a doc file, given its path relative to content/docs.
- * The root index is the site itself; a folder index is the folder URL.
+ * The parts of a fumadocs page-tree node that the corpus order needs.
  */
-export function docUrl(file: string): string {
-  const slug = file
-    .replace(/\.mdx$/, '')
-    .replace(/(^|\/)index$/, '')
-    .replace(/\/$/, '')
-  return slug ? `${SITE}/docs/${slug}` : SITE
+export interface TreeNode {
+  type: string
+  url?: string
+  index?: TreeNode
+  children?: TreeNode[]
+}
+
+export interface CorpusSection {
+  url: string
+  markdown: string
 }
 
 /**
- * Every .mdx file under `dir`, recursively, as sorted POSIX-style paths
- * relative to `dir`.
+ * Page URLs in sidebar order: a folder's index page first, then its
+ * children. Each URL appears once.
  */
-export async function listDocFiles(dir: string): Promise<string[]> {
-  const entries = await readdir(dir, { recursive: true, withFileTypes: true })
-  return entries
-    .filter((e) => e.isFile() && e.name.endsWith('.mdx'))
-    .map((e) => relative(dir, join(e.parentPath, e.name)).split(sep).join('/'))
-    .sort()
+export function pageUrlsInTreeOrder(nodes: TreeNode[]): string[] {
+  const urls: string[] = []
+  const seen = new Set<string>()
+
+  function walk(node: TreeNode) {
+    if (node.type === 'page' && node.url && !seen.has(node.url)) {
+      seen.add(node.url)
+      urls.push(node.url)
+    }
+    if (node.index) walk(node.index)
+    for (const child of node.children ?? []) walk(child)
+  }
+
+  for (const node of nodes) walk(node)
+  return urls
 }
 
 /**
@@ -32,16 +39,15 @@ export async function listDocFiles(dir: string): Promise<string[]> {
  * preceded by an HTTP-style preamble with its canonical URL so a reader can
  * split on the URL header reliably.
  */
-export async function buildLlmsFull(dir: string): Promise<string> {
+export function buildLlmsFull(sections: CorpusSection[]): string {
   const blocks: string[] = []
   blocks.push('# Sifa Docs: full corpus\n')
   blocks.push(
     '> Every page on docs.sifa.id concatenated as Markdown, for offline ingestion by LLMs and agents. Each section is preceded by its canonical URL.\n'
   )
 
-  for (const file of await listDocFiles(dir)) {
-    const raw = await readFile(join(dir, file), 'utf8')
-    blocks.push(`\n---\n\n## ${docUrl(file)}\n\n${raw.trim()}\n`)
+  for (const { url, markdown } of sections) {
+    blocks.push(`\n---\n\n## ${url}\n\n${markdown.trim()}\n`)
   }
 
   return blocks.join('')
