@@ -61,6 +61,9 @@ exclude = [
   # Reederapp.com occasionally times out from CI. Re-check manually if
   # the link is suspected dead.
   "^https?://reederapp\\.com",
+  # orcid.org returns 403 to non-browser user agents,
+  # including this checker. The links work in a browser.
+  "^https?://(www\\.)?orcid\\.org",
   # localhost / local dev.
   "^https?://localhost",
   "^https?://127\\.0\\.0\\.1",
