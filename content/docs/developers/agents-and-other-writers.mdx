@@ -56,9 +56,15 @@ Apps, scripts, and local agent tools can also use atproto [OAuth](https://atprot
 
 This route needs a tool that does the atproto OAuth sign-in itself. As of December 2026, few agent tools do this. Most atproto MCP servers write only Bluesky records, or they ask for an app password. Before you use one, make sure it signs in with OAuth and can write any collection.
 
-Request only the collections you need. Use one scope per collection. Wildcards are not valid: `repo:id.sifa.profile.*` does not work.
+The permission set `id.sifa.authProfile` uses one scope. It gives create, update, and delete access to all 17 `id.sifa.profile.*` collections. It grants nothing else: no follows, no endorsements, no Bluesky records.
 
-This is the full list of profile collection scopes:
+The provider sign-in screen shows this permission as "Profile editing". Use this set for a tool that edits the whole profile.
+
+```text
+include:id.sifa.authProfile
+```
+
+For fewer collections, use `repo:` scopes with one scope per collection. Wildcards are not valid: `repo:id.sifa.profile.*` does not work.
 
 ```text
 repo:id.sifa.profile.self
@@ -80,7 +86,7 @@ repo:id.sifa.profile.presentation
 repo:id.sifa.profile.presentationDelivery
 ```
 
-A permission set `id.sifa.authProfile` exists, but its lexicon version is incomplete. It misses location, involvement, investment, presentation, and presentationDelivery. It also includes follows. We will fix it. Until then, list the scopes one by one. The [permission spec](https://atproto.com/specs/permission) explains the format.
+See the [permission spec](https://atproto.com/specs/permission) for the scope format.
 
 ## Do not give an agent an app password
 
