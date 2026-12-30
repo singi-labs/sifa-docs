@@ -12,7 +12,7 @@ There are three ways in, from least to most work. Pick the one that fits your st
 Sifa's AppView exposes an XRPC query that returns the aggregated public profile. Call it from your server with a username or a DID:
 
 ```bash
-curl "https://api.sifa.id/xrpc/id.sifa.getProfileView?actor=gui.do"
+curl "https://sifa.id/xrpc/id.sifa.getProfileView?actor=gui.do"
 ```
 
 The response is JSON. The fields most apps want:
@@ -51,7 +51,7 @@ pnpm add @singi-labs/sifa-sdk
 ```ts
 import { fetchProfileSummary } from '@singi-labs/sifa-sdk/query'
 
-const summary = await fetchProfileSummary({ baseUrl: 'https://api.sifa.id' }, 'gui.do')
+const summary = await fetchProfileSummary({ baseUrl: 'https://sifa.id' }, 'gui.do')
 // {
 //   handle: 'gui.do',
 //   displayName: 'Guido Jansen',
