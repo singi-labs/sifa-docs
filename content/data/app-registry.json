@@ -130,6 +130,16 @@
     "logo": "https://sifa.id/api/company/favicon/atmobb.app"
   },
   {
+    "id": "atmosynth",
+    "name": "Atmosynth",
+    "category": "Music",
+    "description": "Synth patches shared to your account on the AT Protocol.",
+    "externallySourced": false,
+    "homepage": "https://atmosynth.at",
+    "homepageDownSince": null,
+    "logo": "https://sifa.id/api/company/favicon/atmosynth.at"
+  },
+  {
     "id": "atstore",
     "name": "atstore",
     "category": "Reviews",
