@@ -635,8 +635,8 @@
     "category": "Art",
     "description": "Hand-drawn artwork on the AT Protocol.",
     "externallySourced": false,
-    "homepage": "https://pinksea.art",
-    "homepageDownSince": null,
+    "homepage": null,
+    "homepageDownSince": "2026-12-31",
     "logo": "https://sifa.id/api/company/favicon/pinksea.art"
   },
   {
