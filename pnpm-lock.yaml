@@ -12,8 +12,8 @@ importers:
         specifier: 3.0.0
         version: 3.0.0
       '@singi-labs/sifa-sdk':
-        specifier: 0.25.4
-        version: 0.25.4(react@19.2.4)
+        specifier: 0.27.1
+        version: 0.27.1(react@19.2.4)
       fumadocs-core:
         specifier: 16.6.5
         version: 16.6.5(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.4)(@types/mdast@4.0.4)(@types/react@19.2.14)(lucide-react@0.570.0(react@19.2.4))(next@16.3.0(@babel/core@7.29.7)(@types/node@25.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(zod@4.3.6)
@@ -1364,8 +1364,8 @@ packages:
     resolution: {integrity: sha512-KxXvfapcixpz6rVEB6HPjOUZT22yN6v0vI0urQSk1L8MlEWPDFCZkhw2xmkyoTGYeFw7tWTZd7e3lVzRZRN/EA==}
     engines: {node: '>=18'}
 
-  '@singi-labs/sifa-sdk@0.25.4':
-    resolution: {integrity: sha512-04yoV9ds9j75KRaw6sg2nvUfaC1hWeo7oPg605P3XAGew4BcT6C7A+GxQqSK6tVTDy5OwIYEz9lSnjbxG8fC5A==}
+  '@singi-labs/sifa-sdk@0.27.1':
+    resolution: {integrity: sha512-Gs20hztJseYSVxUjIxYmRVJTzsuJHGyc4J36tu7MAf1/ca93OwuGh8x9ldW8ZdGXUA2EXkUGxx3WLL6XrPk3Tw==}
     engines: {node: '>=22'}
     peerDependencies:
       '@tanstack/react-query': ^5.100.0
@@ -5175,7 +5175,7 @@ snapshots:
 
   '@simple-libs/stream-utils@1.2.0': {}
 
-  '@singi-labs/sifa-sdk@0.25.4(react@19.2.4)':
+  '@singi-labs/sifa-sdk@0.27.1(react@19.2.4)':
     dependencies:
       zod: 4.6.7
     optionalDependencies:
